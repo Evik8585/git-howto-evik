@@ -1,0 +1,42 @@
+name: Евик · Публикация истории GitHowTo
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/evik.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'Evik8585/git-howto-evik'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Сверить и опубликовать историю практики Евика
+        shell: bash
+        run: |
+          set -euo pipefail
+          git bundle verify ./Evik.bundle
+          git fetch ./Evik.bundle 'refs/heads/*:refs/remotes/lesson/*' 'refs/tags/*:refs/tags/*'
+          git config --local user.name 'Евик'
+          git config --local user.email 'Evik8585@users.noreply.github.com'
+          git merge --allow-unrelated-histories --no-ff --no-commit refs/remotes/lesson/main
+          mkdir -p evidence
+          git mv README evidence/README
+          git mv Evik.bundle Evik_GitHowTo.txt evidence/
+          git commit -m 'Евик — объединить историю упражнений GitHowTo с журналом работы'
+          test -f css/style.css
+          grep -Fq 'css/style.css' index.html
+          test "$(grep -cE '^[0-9]{2}\. ' evidence/Evik_GitHowTo.txt)" -eq 43
+          git diff --exit-code refs/remotes/lesson/demo/merge refs/remotes/lesson/style
+          git merge-base --is-ancestor v1-beta v1
+          git merge-base --is-ancestor evik-course HEAD
+          git fsck --strict --no-progress
+          git log --oneline --graph --all --decorate
+          refs=(HEAD:refs/heads/main refs/remotes/lesson/main:refs/heads/lessons)
+          for branch in style demo/staging demo/before-amend demo/revert demo/merge demo/lesson-41; do
+            refs+=("refs/remotes/lesson/$branch:refs/heads/$branch")
+          done
+          git push --atomic origin "${refs[@]}" refs/tags/v1 refs/tags/v1-beta refs/tags/evik-course
