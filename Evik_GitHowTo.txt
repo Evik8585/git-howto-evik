@@ -1,0 +1,1301 @@
+
+============================================================
+00. Подготовка материалов
+Получены материалы https://githowto.com/githowto.zip. Начальная папка repositories пуста.
+Каталог repositories
+
+============================================================
+01. Параметры Git в отдельном профиле для практики
+[repositories] $ git --version
+git version 2.56.1
+[repositories] $ git config --global user.name 'Евик'
+[repositories] $ git config --global user.email Evik8585@users.noreply.github.com
+[repositories] $ git config --global init.defaultBranch main
+[repositories] $ git config --global core.autocrlf input
+[repositories] $ git config --global core.safecrlf warn
+[repositories] $ git config --global --list
+user.name=Евик
+user.email=Evik8585@users.noreply.github.com
+init.defaultbranch=main
+core.autocrlf=input
+core.safecrlf=warn
+
+============================================================
+02. Создание проекта
+Каталог work
+Записан hello.html
+[work] $ git init
+Initialized empty Git repository in <repositories>/work/.git/
+[work] $ git add hello.html
+[work] $ git commit -m 'Евик · 02 · Создать страницу приветствия'
+[main (root-commit) af98e3e] Евик · 02 · Создать страницу приветствия
+ 1 file changed, 1 insertion(+)
+ create mode 100644 hello.html
+[work] $ git rev-parse HEAD
+af98e3e1a1dce300a9fe47210e2c1baf9ca5239f
+
+============================================================
+03. Проверка состояния
+[work] $ git status
+On branch main
+nothing to commit, working tree clean
+
+============================================================
+04. Изменение страницы
+Записан hello.html
+[work] $ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ git diff
+diff --git a/hello.html b/hello.html
+index 8ab686e..f76d8e9 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1 +1 @@
+-Hello, World!
++<h1>Hello, World!</h1>
+
+============================================================
+05. Добавление в индекс
+[work] $ git add hello.html
+[work] $ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+
+============================================================
+06. Отделение связанных правок от независимой
+Каталог staging-demo
+[staging-demo] $ git init
+Initialized empty Git repository in <repositories>/staging-demo/.git/
+Записан a.html
+Записан b.html
+Записан c.html
+[staging-demo] $ git add a.html b.html
+[staging-demo] $ git status --short
+A  a.html
+A  b.html
+?? c.html
+[staging-demo] $ git commit -m 'Евик · 06 · Сохранить A и B вместе'
+[main (root-commit) 579a07f] Евик · 06 · Сохранить A и B вместе
+ 2 files changed, 2 insertions(+)
+ create mode 100644 a.html
+ create mode 100644 b.html
+[staging-demo] $ git rev-parse HEAD
+579a07f18fb595f6e0d5917b52dfc8bd3fd5d90b
+[staging-demo] $ git add c.html
+[staging-demo] $ git commit -m 'Евик · 06 · Сохранить независимую страницу C'
+[main a35af93] Евик · 06 · Сохранить независимую страницу C
+ 1 file changed, 1 insertion(+)
+ create mode 100644 c.html
+[staging-demo] $ git rev-parse HEAD
+a35af93c8487da6eb47c1f44a7c23a8b040a8f9e
+[staging-demo] $ git log --oneline --stat
+a35af93 Евик · 06 · Сохранить независимую страницу C
+ c.html | 1 +
+ 1 file changed, 1 insertion(+)
+579a07f Евик · 06 · Сохранить A и B вместе
+ a.html | 1 +
+ b.html | 1 +
+ 2 files changed, 2 insertions(+)
+Каталог work
+
+============================================================
+07. Фиксация заголовка
+[work] $ git diff --cached
+diff --git a/hello.html b/hello.html
+index 8ab686e..f76d8e9 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1 +1 @@
+-Hello, World!
++<h1>Hello, World!</h1>
+[work] $ git commit -m 'Евик · 07 · Оформить приветствие заголовком h1'
+[main fe3b93e] Евик · 07 · Оформить приветствие заголовком h1
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[work] $ git rev-parse HEAD
+fe3b93e6e95ff31400345b86c00d2ed7e50408a6
+[work] $ git status
+On branch main
+nothing to commit, working tree clean
+
+============================================================
+08. Два состояния одного файла
+Записан hello.html
+[work] $ git add hello.html
+Записан hello.html
+[work] $ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+[work] $ git diff --cached
+diff --git a/hello.html b/hello.html
+index f76d8e9..6da0629 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1 +1,5 @@
+-<h1>Hello, World!</h1>
++<html>
++  <body>
++    <h1>Hello, World!</h1>
++  </body>
++</html>
+[work] $ git diff
+diff --git a/hello.html b/hello.html
+index 6da0629..0d576c4 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1,4 +1,6 @@
+ <html>
++  <head>
++  </head>
+   <body>
+     <h1>Hello, World!</h1>
+   </body>
+[work] $ git commit -m 'Евик · 08 · Добавить разметку html и body'
+[main 480e46b] Евик · 08 · Добавить разметку html и body
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+[work] $ git rev-parse HEAD
+480e46b8b1737ca119dd53ff3262f69c94f113d0
+[work] $ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ git add .
+[work] $ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+[work] $ git commit -m 'Евик · 08 · Создать секцию head'
+[main c64a86d] Евик · 08 · Создать секцию head
+ 1 file changed, 2 insertions(+)
+[work] $ git rev-parse HEAD
+c64a86d07628670db183e4df6e11b21f0a586d41
+
+============================================================
+09. История, фильтры и формат вывода
+[work] $ git log
+commit c64a86d07628670db183e4df6e11b21f0a586d41
+Author: Евик <Evik8585@users.noreply.github.com>
+Date:   Tue Dec 29 22:44:13 2026 +0300
+
+    Евик · 08 · Создать секцию head
+
+commit 480e46b8b1737ca119dd53ff3262f69c94f113d0
+Author: Евик <Evik8585@users.noreply.github.com>
+Date:   Tue Dec 29 22:44:13 2026 +0300
+
+    Евик · 08 · Добавить разметку html и body
+
+commit fe3b93e6e95ff31400345b86c00d2ed7e50408a6
+Author: Евик <Evik8585@users.noreply.github.com>
+Date:   Tue Dec 29 22:44:13 2026 +0300
+
+    Евик · 07 · Оформить приветствие заголовком h1
+
+commit af98e3e1a1dce300a9fe47210e2c1baf9ca5239f
+Author: Евик <Evik8585@users.noreply.github.com>
+Date:   Tue Dec 29 22:44:13 2026 +0300
+
+    Евик · 02 · Создать страницу приветствия
+[work] $ git log --pretty=oneline
+c64a86d07628670db183e4df6e11b21f0a586d41 Евик · 08 · Создать секцию head
+480e46b8b1737ca119dd53ff3262f69c94f113d0 Евик · 08 · Добавить разметку html и body
+fe3b93e6e95ff31400345b86c00d2ed7e50408a6 Евик · 07 · Оформить приветствие заголовком h1
+af98e3e1a1dce300a9fe47210e2c1baf9ca5239f Евик · 02 · Создать страницу приветствия
+[work] $ git log --oneline --max-count=2
+c64a86d Евик · 08 · Создать секцию head
+480e46b Евик · 08 · Добавить разметку html и body
+[work] $ git log --oneline '--since=5 minutes ago'
+c64a86d Евик · 08 · Создать секцию head
+480e46b Евик · 08 · Добавить разметку html и body
+fe3b93e Евик · 07 · Оформить приветствие заголовком h1
+af98e3e Евик · 02 · Создать страницу приветствия
+[work] $ git log --oneline '--until=5 minutes ago'
+[work] $ git log --oneline '--author=Евик'
+c64a86d Евик · 08 · Создать секцию head
+480e46b Евик · 08 · Добавить разметку html и body
+fe3b93e Евик · 07 · Оформить приветствие заголовком h1
+af98e3e Евик · 02 · Создать страницу приветствия
+[work] $ git log --oneline --all
+c64a86d Евик · 08 · Создать секцию head
+480e46b Евик · 08 · Добавить разметку html и body
+fe3b93e Евик · 07 · Оформить приветствие заголовком h1
+af98e3e Евик · 02 · Создать страницу приветствия
+[work] $ git log --all '--pretty=format:%h %cd %s (%an)' '--since=7 days ago'
+c64a86d Tue Dec 29 22:44:13 2026 +0300 Евик · 08 · Создать секцию head (Евик)
+480e46b Tue Dec 29 22:44:13 2026 +0300 Евик · 08 · Добавить разметку html и body (Евик)
+fe3b93e Tue Dec 29 22:44:13 2026 +0300 Евик · 07 · Оформить приветствие заголовком h1 (Евик)
+af98e3e Tue Dec 29 22:44:13 2026 +0300 Евик · 02 · Создать страницу приветствия (Евик)
+[work] $ git log '--pretty=format:%h %ad | %s%d [%an]' --date=short
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (HEAD -> main) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git config --global format.pretty '%h %ad | %s%d [%an]'
+[work] $ git config --global log.date short
+
+============================================================
+10. Сравнение первого состояния и вершины main
+[work] $ git log
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (HEAD -> main) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git checkout af98e3e1a1dce300a9fe47210e2c1baf9ca5239f
+Note: switching to 'af98e3e1a1dce300a9fe47210e2c1baf9ca5239f'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at af98e3e Евик · 02 · Создать страницу приветствия
+[work] $ cat hello.html
+Hello, World!
+[work] $ git switch main
+Previous HEAD position was af98e3e Евик · 02 · Создать страницу приветствия
+Switched to branch 'main'
+[work] $ cat hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+
+============================================================
+11. Метки версий
+[work] $ git tag v1
+[work] $ git log
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (HEAD -> main, tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git checkout 'v1^'
+Note: switching to 'v1^'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 480e46b Евик · 08 · Добавить разметку html и body
+[work] $ cat hello.html
+<html>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+[work] $ git tag v1-beta
+[work] $ git checkout v1
+Previous HEAD position was 480e46b Евик · 08 · Добавить разметку html и body
+HEAD is now at c64a86d Евик · 08 · Создать секцию head
+[work] $ git checkout v1-beta
+Previous HEAD position was c64a86d Евик · 08 · Создать секцию head
+HEAD is now at 480e46b Евик · 08 · Добавить разметку html и body
+[work] $ git tag
+v1
+v1-beta
+[work] $ git log main --all
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1, main) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (HEAD, tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+12. Отмена изменения рабочего файла
+[work] $ git switch main
+Previous HEAD position was 480e46b Евик · 08 · Добавить разметку html и body
+Switched to branch 'main'
+Записан hello.html
+[work] $ git status
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ git restore hello.html
+[work] $ git status
+On branch main
+nothing to commit, working tree clean
+[work] $ cat hello.html
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+
+============================================================
+13. Отмена изменений в индексе и рабочем каталоге
+Записан hello.html
+[work] $ git add hello.html
+[work] $ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   hello.html
+[work] $ git restore --staged hello.html
+[work] $ git status --short
+ M hello.html
+[work] $ git restore hello.html
+[work] $ git status
+On branch main
+nothing to commit, working tree clean
+
+============================================================
+14. Обратный коммит
+Записан hello.html
+[work] $ git add hello.html
+[work] $ git commit -m 'Евик · 14 · Добавить временную строку для отмены'
+[main 793cf14] Евик · 14 · Добавить временную строку для отмены
+ 1 file changed, 1 insertion(+)
+[work] $ git rev-parse HEAD
+793cf14c20014a53dbeef50a423154e08f98a93d
+[work] $ git revert --no-edit HEAD
+[main 20139e7] Revert "Евик · 14 · Добавить временную строку для отмены"
+ Date: Tue Dec 29 22:44:13 2026 +0300
+ 1 file changed, 1 deletion(-)
+[work] $ git diff --exit-code v1 HEAD
+[work] $ git log
+20139e7 2026-12-29 | Revert "Евик · 14 · Добавить временную строку для отмены" (HEAD -> main) [Евик]
+793cf14 2026-12-29 | Евик · 14 · Добавить временную строку для отмены [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git rev-parse HEAD
+20139e7a72a5ab4a3bb5ec92cb1b0d7b597ead43
+
+============================================================
+15. Возврат к v1 с временной меткой
+[work] $ git log
+20139e7 2026-12-29 | Revert "Евик · 14 · Добавить временную строку для отмены" (HEAD -> main) [Евик]
+793cf14 2026-12-29 | Евик · 14 · Добавить временную строку для отмены [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git tag oops
+[work] $ git reset --hard v1
+HEAD is now at c64a86d Евик · 08 · Создать секцию head
+[work] $ git log
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (HEAD -> main, tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git log --all
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (HEAD -> main, tag: v1) [Евик]
+20139e7 2026-12-29 | Revert "Евик · 14 · Добавить временную строку для отмены" (tag: oops) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+793cf14 2026-12-29 | Евик · 14 · Добавить временную строку для отмены [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+16. Удаление временной метки
+[work] $ git tag -d oops
+Deleted tag 'oops' (was 20139e7)
+[work] $ git tag
+v1
+v1-beta
+[work] $ git log --all
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (HEAD -> main, tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git status --porcelain
+
+============================================================
+17. Дополнение предыдущего коммита
+Записан hello.html
+[work] $ git add hello.html
+[work] $ git commit -m 'Евик · 17 · Указать автора страницы'
+[main bfc1c50] Евик · 17 · Указать автора страницы
+ 1 file changed, 1 insertion(+)
+[work] $ git rev-parse HEAD
+bfc1c5022a3c302e86b06cb5a3e37c31d2537141
+[work] $ git log
+bfc1c50 2026-12-29 | Евик · 17 · Указать автора страницы (HEAD -> main) [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+Записан hello.html
+[work] $ git add hello.html
+[work] $ git commit --amend -m 'Евик · 17 · Указать автора и адрес GitHub'
+[main 940f92e] Евик · 17 · Указать автора и адрес GitHub
+ Date: Tue Dec 29 22:44:13 2026 +0300
+ 1 file changed, 1 insertion(+)
+[work] $ git rev-parse HEAD
+940f92e3e1b0843ec00b8d756110f1859833c496
+[work] $ git log
+940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub (HEAD -> main) [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+18. Работа над оформлением в ветке style
+[work] $ git switch -c style
+Switched to a new branch 'style'
+[work] $ git status
+On branch style
+nothing to commit, working tree clean
+Записан style.css
+[work] $ git add style.css
+[work] $ git commit -m 'Евик · 18 · Задать красный цвет заголовка'
+[style c0e7403] Евик · 18 · Задать красный цвет заголовка
+ 1 file changed, 3 insertions(+)
+ create mode 100644 style.css
+[work] $ git rev-parse HEAD
+c0e7403835f904426c3950f63bcd85d795e50b60
+Записан hello.html
+[work] $ git add hello.html
+[work] $ git commit -m 'Евик · 18 · Подключить таблицу стилей'
+[style 435acfa] Евик · 18 · Подключить таблицу стилей
+ 1 file changed, 1 insertion(+)
+[work] $ git rev-parse HEAD
+435acfaf16d6f22ce6ec1d7abf8e1f4e03710fe0
+
+============================================================
+19. Сравнение версий в двух ветках
+[work] $ git log --all
+940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub (main) [Евик]
+435acfa 2026-12-29 | Евик · 18 · Подключить таблицу стилей (HEAD -> style) [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git switch main
+Switched to branch 'main'
+[work] $ cat hello.html
+<!-- Author: Евик (Evik8585@users.noreply.github.com) -->
+<html>
+  <head>
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+[work] $ git switch style
+Switched to branch 'style'
+[work] $ cat hello.html
+<!-- Author: Евик (Evik8585@users.noreply.github.com) -->
+<html>
+  <head>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+  </body>
+</html>
+
+============================================================
+20. Переименование и перенос с сохранением истории
+[work] $ git log -- hello.html
+435acfa 2026-12-29 | Евик · 18 · Подключить таблицу стилей (HEAD -> style) [Евик]
+940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub (main) [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git log -- style.css
+c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+[work] $ git show v1
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+
+diff --git a/hello.html b/hello.html
+index 6da0629..0d576c4 100644
+--- a/hello.html
++++ b/hello.html
+@@ -1,4 +1,6 @@
+ <html>
++  <head>
++  </head>
+   <body>
+     <h1>Hello, World!</h1>
+   </body>
+[work] $ mv hello.html index.html
+[work] $ git status
+On branch style
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	deleted:    hello.html
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ git add .
+[work] $ git status
+On branch style
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	renamed:    hello.html -> index.html
+[work] $ mkdir css
+[work] $ git mv style.css css/style.css
+[work] $ git status
+On branch style
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	renamed:    style.css -> css/style.css
+	renamed:    hello.html -> index.html
+[work] $ git commit -m 'Евик · 20 · Переименовать страницу и перенести стили в css'
+[style de5ee12] Евик · 20 · Переименовать страницу и перенести стили в css
+ 2 files changed, 0 insertions(+), 0 deletions(-)
+ rename style.css => css/style.css (100%)
+ rename hello.html => index.html (100%)
+[work] $ git rev-parse HEAD
+de5ee121149168c670f3475a3cc23ddd5d8f166e
+[work] $ git log -- css/style.css
+de5ee12 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> style) [Евик]
+[work] $ git log --follow -- css/style.css
+de5ee12 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> style) [Евик]
+c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+
+============================================================
+21. Отдельное изменение в main
+[work] $ git switch main
+Switched to branch 'main'
+Записан README
+[work] $ git add README
+[work] $ git commit -m 'Евик · 21 · Описать проект в README'
+[main 31c8891] Евик · 21 · Описать проект в README
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README
+[work] $ git rev-parse HEAD
+31c8891c30dce5b5a176db71bf99b040b2255073
+
+============================================================
+22. Расхождение веток
+[work] $ git log --all --graph
+* 31c8891 2026-12-29 | Евик · 21 · Описать проект в README (HEAD -> main) [Евик]
+| * de5ee12 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (style) [Евик]
+| * 435acfa 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+| * c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+|/  
+* 940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+* c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+* 480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+* fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+* af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+23. Объединение веток
+[work] $ git switch style
+Switched to branch 'style'
+[work] $ git merge main -m 'Евик · 23 · Перенести описание из main в style'
+Merge made by the 'ort' strategy.
+ README | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 README
+[work] $ git log --all --graph --oneline --decorate
+*   b5a1c3e (HEAD -> style) Евик · 23 · Перенести описание из main в style
+|\  
+| * 31c8891 (main) Евик · 21 · Описать проект в README
+* | de5ee12 Евик · 20 · Переименовать страницу и перенести стили в css
+* | 435acfa Евик · 18 · Подключить таблицу стилей
+* | c0e7403 Евик · 18 · Задать красный цвет заголовка
+|/  
+* 940f92e Евик · 17 · Указать автора и адрес GitHub
+* c64a86d (tag: v1) Евик · 08 · Создать секцию head
+* 480e46b (tag: v1-beta) Евик · 08 · Добавить разметку html и body
+* fe3b93e Евик · 07 · Оформить приветствие заголовком h1
+* af98e3e Евик · 02 · Создать страницу приветствия
+
+============================================================
+24. Конкурирующие изменения заголовка
+[work] $ git switch main
+Switched to branch 'main'
+Записан hello.html
+Записан hello.html
+[work] $ git add hello.html
+[work] $ git commit -m 'Евик · 24 · Добавить title и приглашение к изучению Git'
+[main 1a6c625] Евик · 24 · Добавить title и приглашение к изучению Git
+ 1 file changed, 2 insertions(+)
+[work] $ git rev-parse HEAD
+1a6c625a8c8b32b96f3d1af6c1c7c7d6859e28f3
+[work] $ git log --all --graph --oneline --decorate
+* 1a6c625 (HEAD -> main) Евик · 24 · Добавить title и приглашение к изучению Git
+| *   b5a1c3e (style) Евик · 23 · Перенести описание из main в style
+| |\  
+| |/  
+|/|   
+* | 31c8891 Евик · 21 · Описать проект в README
+| * de5ee12 Евик · 20 · Переименовать страницу и перенести стили в css
+| * 435acfa Евик · 18 · Подключить таблицу стилей
+| * c0e7403 Евик · 18 · Задать красный цвет заголовка
+|/  
+* 940f92e Евик · 17 · Указать автора и адрес GitHub
+* c64a86d (tag: v1) Евик · 08 · Создать секцию head
+* 480e46b (tag: v1-beta) Евик · 08 · Добавить разметку html и body
+* fe3b93e Евик · 07 · Оформить приветствие заголовком h1
+* af98e3e Евик · 02 · Создать страницу приветствия
+
+============================================================
+25. Конфликт при слиянии, отмена и разрешение
+[work] $ git switch style
+Switched to branch 'style'
+[work] $ git rev-parse HEAD
+b5a1c3ef80d0682a26ef15ca2f73903809de8209
+[work] $ git merge main
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+Ожидаемый код возврата 1
+[work] $ git status
+On branch style
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ cat index.html
+<!-- Author: Евик (Evik8585@users.noreply.github.com) -->
+<html>
+  <head>
+<<<<<<< HEAD:index.html
+    <link rel="stylesheet" href="style.css">
+=======
+    <title>Hello World Page</title>
+>>>>>>> main:hello.html
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+    <p>Let's learn Git together.</p>
+  </body>
+</html>
+[work] $ git merge --abort
+[work] $ git status
+On branch style
+nothing to commit, working tree clean
+[work] $ git rev-parse HEAD
+b5a1c3ef80d0682a26ef15ca2f73903809de8209
+[work] $ git merge main
+Auto-merging index.html
+CONFLICT (content): Merge conflict in index.html
+Automatic merge failed; fix conflicts and then commit the result.
+Ожидаемый код возврата 1
+[work] $ git status
+On branch style
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   index.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ cat index.html
+<!-- Author: Евик (Evik8585@users.noreply.github.com) -->
+<html>
+  <head>
+<<<<<<< HEAD:index.html
+    <link rel="stylesheet" href="style.css">
+=======
+    <title>Hello World Page</title>
+>>>>>>> main:hello.html
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+    <p>Let's learn Git together.</p>
+  </body>
+</html>
+Записан index.html
+[work] $ git add index.html
+[work] $ git commit -m 'Евик · 25 · Сохранить в общей версии title и подключение CSS'
+[style 5494ae2] Евик · 25 · Сохранить в общей версии title и подключение CSS
+[work] $ git rev-parse HEAD
+5494ae2c60e079471c73d8e8f735c3b64cc75d0f
+[work] $ git status
+On branch style
+nothing to commit, working tree clean
+[work] $ git log --all --graph
+*   5494ae2 2026-12-29 | Евик · 25 · Сохранить в общей версии title и подключение CSS (HEAD -> style) [Евик]
+|\  
+| * 1a6c625 2026-12-29 | Евик · 24 · Добавить title и приглашение к изучению Git (main) [Евик]
+* | b5a1c3e 2026-12-29 | Евик · 23 · Перенести описание из main в style [Евик]
+|\| 
+| * 31c8891 2026-12-29 | Евик · 21 · Описать проект в README [Евик]
+* | de5ee12 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css [Евик]
+* | 435acfa 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+* | c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+|/  
+* 940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+* c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+* 480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+* fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+* af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+26. Изучение графа после merge
+[work] $ git show --no-patch '--format=%h %p %s' HEAD
+5494ae2 b5a1c3e 1a6c625 Евик · 25 · Сохранить в общей версии title и подключение CSS
+У слияния два родителя. При rebase отдельные изменения будут перенесены на новую основу с другими идентификаторами.
+
+============================================================
+27. Возврат style к состоянию до двух слияний
+[work] $ git switch style
+Already on 'style'
+[work] $ git log --graph
+*   5494ae2 2026-12-29 | Евик · 25 · Сохранить в общей версии title и подключение CSS (HEAD -> style) [Евик]
+|\  
+| * 1a6c625 2026-12-29 | Евик · 24 · Добавить title и приглашение к изучению Git (main) [Евик]
+* | b5a1c3e 2026-12-29 | Евик · 23 · Перенести описание из main в style [Евик]
+|\| 
+| * 31c8891 2026-12-29 | Евик · 21 · Описать проект в README [Евик]
+* | de5ee12 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css [Евик]
+* | 435acfa 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+* | c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+|/  
+* 940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+* c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+* 480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+* fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+* af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git reset --hard 'HEAD~2'
+HEAD is now at de5ee12 Евик · 20 · Переименовать страницу и перенести стили в css
+[work] $ git rev-parse HEAD
+de5ee121149168c670f3475a3cc23ddd5d8f166e
+[work] $ git log --graph
+* de5ee12 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> style) [Евик]
+* 435acfa 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+* c0e7403 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+* 940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+* c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+* 480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+* fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+* af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+28. Перенос коммитов style поверх main
+[work] $ git switch style
+Already on 'style'
+[work] $ git rebase main
+Rebasing (1/3)
+Rebasing (2/3)
+Auto-merging hello.html
+CONFLICT (content): Merge conflict in hello.html
+error: could not apply 435acfa... Евик · 18 · Подключить таблицу стилей
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Could not apply 435acfa... # Евик · 18 · Подключить таблицу стилей
+Ожидаемый код возврата 1
+[work] $ git status
+interactive rebase in progress; onto 1a6c625
+Last commands done (2 commands done):
+   pick c0e7403 # Евик · 18 · Задать красный цвет заголовка
+   pick 435acfa # Евик · 18 · Подключить таблицу стилей
+Next command to do (1 remaining command):
+   pick de5ee12 # Евик · 20 · Переименовать страницу и перенести стили в css
+  (use "git rebase --edit-todo" to view and edit)
+You are currently rebasing branch 'style' on '1a6c625'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   hello.html
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[work] $ cat hello.html
+<!-- Author: Евик (Evik8585@users.noreply.github.com) -->
+<html>
+  <head>
+<<<<<<< HEAD
+    <title>Hello World Page</title>
+=======
+    <link rel="stylesheet" href="style.css">
+>>>>>>> 435acfa (Евик · 18 · Подключить таблицу стилей)
+  </head>
+  <body>
+    <h1>Hello, World!</h1>
+    <p>Let's learn Git together.</p>
+  </body>
+</html>
+Записан hello.html
+[work] $ git add .
+[work] $ git rebase --continue
+[detached HEAD e5f3a28] Евик · 18 · Подключить таблицу стилей
+ 1 file changed, 1 insertion(+)
+Rebasing (3/3)
+Successfully rebased and updated refs/heads/style.
+[work] $ git status
+On branch style
+nothing to commit, working tree clean
+[work] $ git log --all --graph
+* 78c39d2 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> style) [Евик]
+* e5f3a28 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+* 767836d 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+* 1a6c625 2026-12-29 | Евик · 24 · Добавить title и приглашение к изучению Git (main) [Евик]
+* 31c8891 2026-12-29 | Евик · 21 · Описать проект в README [Евик]
+* 940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+* c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+* 480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+* fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+* af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git diff --exit-code 5494ae2c60e079471c73d8e8f735c3b64cc75d0f HEAD
+Деревья файлов после merge и rebase совпали.
+
+============================================================
+29. Перемотка main к результату style
+[work] $ git switch main
+Switched to branch 'main'
+[work] $ git merge --ff-only style
+Updating 1a6c625..78c39d2
+Fast-forward
+ css/style.css            | 3 +++
+ hello.html => index.html | 1 +
+ 2 files changed, 4 insertions(+)
+ create mode 100644 css/style.css
+ rename hello.html => index.html (82%)
+[work] $ git log --all --graph
+* 78c39d2 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> main, style) [Евик]
+* e5f3a28 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+* 767836d 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+* 1a6c625 2026-12-29 | Евик · 24 · Добавить title и приглашение к изучению Git [Евик]
+* 31c8891 2026-12-29 | Евик · 21 · Описать проект в README [Евик]
+* 940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+* c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+* 480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+* fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+* af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[work] $ git rev-parse HEAD
+78c39d23978fc2f70f64030dd6dda4682dd64392
+[work] $ git rev-parse style
+78c39d23978fc2f70f64030dd6dda4682dd64392
+[work] $ git status --porcelain
+
+============================================================
+30. Второй рабочий каталог
+Каталог repositories
+[repositories] $ pwd
+<repositories>
+[repositories] $ ls
+staging-demo
+work
+[repositories] $ git clone work home
+Cloning into 'home'...
+done.
+[repositories] $ ls
+home
+staging-demo
+work
+
+============================================================
+31. Проверка клона
+Каталог home
+[home] $ ls
+README
+css
+index.html
+[home] $ git log --all
+78c39d2 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> main, origin/style, origin/main, origin/HEAD) [Евик]
+e5f3a28 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+767836d 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+1a6c625 2026-12-29 | Евик · 24 · Добавить title и приглашение к изучению Git [Евик]
+31c8891 2026-12-29 | Евик · 21 · Описать проект в README [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+
+============================================================
+32. Проверка источника origin
+[home] $ git remote
+origin
+[home] $ git remote show origin
+* remote origin
+  Fetch URL: <repositories>/work
+  Push  URL: <repositories>/work
+  HEAD branch: main
+  Remote branches:
+    main  tracked
+    style tracked
+  Local branch configured for 'git pull':
+    main merges with remote main
+  Local ref configured for 'git push':
+    main pushes to main (up to date)
+
+============================================================
+33. Локальные и удалённые ветки
+[home] $ git branch
+* main
+[home] $ git branch -a
+* main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/style
+
+============================================================
+34. Правка README в первом репозитории
+Каталог work
+Записан README
+[work] $ git add README
+[work] $ git commit -m 'Евик · 34 · Уточнить происхождение изменений в README'
+[main 5d23d55] Евик · 34 · Уточнить происхождение изменений в README
+ 1 file changed, 1 insertion(+)
+[work] $ git rev-parse HEAD
+5d23d559967ab9bc3a30805af776b964d7c9646e
+
+============================================================
+35. Получение объектов без обновления рабочих файлов
+Каталог home
+[home] $ git rev-parse HEAD
+78c39d23978fc2f70f64030dd6dda4682dd64392
+[home] $ git fetch
+From <repositories>/work
+   78c39d2..5d23d55  main       -> origin/main
+[home] $ git log --all
+78c39d2 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (HEAD -> main, origin/style) [Евик]
+5d23d55 2026-12-29 | Евик · 34 · Уточнить происхождение изменений в README (origin/main, origin/HEAD) [Евик]
+e5f3a28 2026-12-29 | Евик · 18 · Подключить таблицу стилей [Евик]
+767836d 2026-12-29 | Евик · 18 · Задать красный цвет заголовка [Евик]
+1a6c625 2026-12-29 | Евик · 24 · Добавить title и приглашение к изучению Git [Евик]
+31c8891 2026-12-29 | Евик · 21 · Описать проект в README [Евик]
+c64a86d 2026-12-29 | Евик · 08 · Создать секцию head (tag: v1) [Евик]
+480e46b 2026-12-29 | Евик · 08 · Добавить разметку html и body (tag: v1-beta) [Евик]
+940f92e 2026-12-29 | Евик · 17 · Указать автора и адрес GitHub [Евик]
+fe3b93e 2026-12-29 | Евик · 07 · Оформить приветствие заголовком h1 [Евик]
+af98e3e 2026-12-29 | Евик · 02 · Создать страницу приветствия [Евик]
+[home] $ git rev-parse HEAD
+78c39d23978fc2f70f64030dd6dda4682dd64392
+[home] $ git rev-parse origin/main
+5d23d559967ab9bc3a30805af776b964d7c9646e
+[home] $ cat README
+Евик. Проект Hello, World! по курсу GitHowTo.
+
+============================================================
+36. Применение изменений из origin/main
+[home] $ git merge origin/main
+Updating 78c39d2..5d23d55
+Fast-forward
+ README | 1 +
+ 1 file changed, 1 insertion(+)
+[home] $ cat README
+Евик. Проект Hello, World! по курсу GitHowTo.
+Изменено в исходном репозитории work.
+[home] $ git pull
+Already up to date.
+
+============================================================
+37. Отслеживание удалённой ветки style
+[home] $ git branch --track style origin/style
+branch 'style' set up to track 'origin/style'.
+[home] $ git branch -a
+* main
+  style
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/main
+  remotes/origin/style
+[home] $ git branch -vv
+* main  5d23d55 [origin/main] Евик · 34 · Уточнить происхождение изменений в README
+  style 78c39d2 [origin/style] Евик · 20 · Переименовать страницу и перенести стили в css
+[home] $ git log --max-count=2
+5d23d55 2026-12-29 | Евик · 34 · Уточнить происхождение изменений в README (HEAD -> main, origin/main, origin/HEAD) [Евик]
+78c39d2 2026-12-29 | Евик · 20 · Переименовать страницу и перенести стили в css (origin/style, style) [Евик]
+
+============================================================
+38. Общий репозиторий без рабочего дерева
+Каталог repositories
+[repositories] $ git clone --bare work work.git
+Cloning into bare repository 'work.git'...
+done.
+[repositories] $ ls work.git
+HEAD
+config
+description
+hooks
+info
+objects
+packed-refs
+refs
+[repositories] $ git --git-dir=work.git rev-parse --is-bare-repository
+true
+
+============================================================
+39. Второй удалённый репозиторий
+Каталог work
+[work] $ git remote add shared ../work.git
+[work] $ git remote show shared
+* remote shared
+  Fetch URL: ../work.git
+  Push  URL: ../work.git
+  HEAD branch: main
+  Remote branches:
+    main  new (next fetch will store in remotes/shared)
+    style new (next fetch will store in remotes/shared)
+  Local refs configured for 'git push':
+    main  pushes to main  (up to date)
+    style pushes to style (up to date)
+
+============================================================
+40. Публикация изменений в общем репозитории
+[work] $ git switch main
+Already on 'main'
+Записан README
+[work] $ git add README
+[work] $ git commit -m 'Евик · 40 · Передать изменения README в общий репозиторий'
+[main db297b1] Евик · 40 · Передать изменения README в общий репозиторий
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[work] $ git rev-parse HEAD
+db297b146a2af175fbfe4108d9d950314f62b0a4
+[work] $ git push shared main
+To ../work.git
+   5d23d55..db297b1  main -> main
+
+============================================================
+41. Получение общей версии в home
+Каталог home
+[home] $ git remote add shared ../work.git
+[home] $ git branch --track shared main
+branch 'shared' set up to track 'main'.
+[home] $ git pull shared main
+From ../work
+ * branch            main       -> FETCH_HEAD
+ * [new branch]      main       -> shared/main
+Updating 5d23d55..db297b1
+Fast-forward
+ README | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[home] $ cat README
+Евик. Проект Hello, World! по курсу GitHowTo.
+Обновление из work передано через общий репозиторий shared.
+[home] $ git rev-parse HEAD
+db297b146a2af175fbfe4108d9d950314f62b0a4
+[home] $ git status --porcelain
+
+============================================================
+42. Локальный Git-сервер и сетевой клон
+Каталог repositories
+$ git daemon --listen=127.0.0.1 --port=46147 --export-all --base-path=. ./work.git
+[repositories] $ git clone git://127.0.0.1:46147/work.git network_work
+Cloning into 'network_work'...
+Каталог network_work
+[network_work] $ ls
+README
+css
+index.html
+[network_work] $ git rev-parse HEAD
+db297b146a2af175fbfe4108d9d950314f62b0a4
+[network_work] $ git rev-parse 'HEAD^{tree}'
+bcb7e4dd9cd4feafc9b562bdd31726cb6065f366
+[network_work] $ git --git-dir=../work.git rev-parse 'main^{tree}'
+bcb7e4dd9cd4feafc9b562bdd31726cb6065f366
+[network_work] $ git status --porcelain
+Локальный сервер остановлен.
+
+Проверка истории и исправление пути к стилям после переноса
+Каталог work
+[work] $ git diff --exit-code HEAD shared/main
+[work] $ git rev-parse HEAD
+db297b146a2af175fbfe4108d9d950314f62b0a4
+[work] $ git tag evik-course db297b146a2af175fbfe4108d9d950314f62b0a4
+Записан index.html
+[work] $ git add index.html
+[work] $ git commit -m 'Евик · 42 · Исправить относительный путь к стилям после переноса'
+[main e7e6415] Евик · 42 · Исправить относительный путь к стилям после переноса
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[work] $ git rev-parse HEAD
+e7e6415c98ba8d2735fb2b06104ecd9f518a95b7
+[work] $ git push shared main
+To ../work.git
+   db297b1..e7e6415  main -> main
+Каталог home
+[home] $ git pull --ff-only shared main
+From ../work
+ * branch            main       -> FETCH_HEAD
+   db297b1..e7e6415  main       -> shared/main
+Updating db297b1..e7e6415
+Fast-forward
+ index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[home] $ git status --porcelain
+[home] $ git rev-parse HEAD
+e7e6415c98ba8d2735fb2b06104ecd9f518a95b7
+[home] $ git --git-dir=../work.git rev-parse main
+e7e6415c98ba8d2735fb2b06104ecd9f518a95b7
+Каталог network_work
+[network_work] $ git pull --ff-only ../work.git main
+From ../work
+ * branch            main       -> FETCH_HEAD
+Updating db297b1..e7e6415
+Fast-forward
+ index.html | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[network_work] $ git status --porcelain
+[network_work] $ git rev-parse HEAD
+e7e6415c98ba8d2735fb2b06104ecd9f518a95b7
+[network_work] $ git --git-dir=../work.git rev-parse main
+e7e6415c98ba8d2735fb2b06104ecd9f518a95b7
+Каталог work
+[work] $ git fetch --no-tags ../staging-demo main:refs/heads/demo/staging
+From ../staging-demo
+ * [new branch]      main       -> demo/staging
+[work] $ git branch demo/revert 20139e7a72a5ab4a3bb5ec92cb1b0d7b597ead43
+[work] $ git branch demo/before-amend bfc1c5022a3c302e86b06cb5a3e37c31d2537141
+[work] $ git branch demo/merge 5494ae2c60e079471c73d8e8f735c3b64cc75d0f
+[work] $ git branch demo/lesson-41 db297b146a2af175fbfe4108d9d950314f62b0a4
+[work] $ git reflog --date=iso-strict '--format=%gD %h %gs'
+HEAD@{2026-12-29T22:44:15+03:00} e7e6415 commit: Евик · 42 · Исправить относительный путь к стилям после переноса
+HEAD@{2026-12-29T22:44:14+03:00} db297b1 commit: Евик · 40 · Передать изменения README в общий репозиторий
+HEAD@{2026-12-29T22:44:14+03:00} 5d23d55 checkout: moving from main to main
+HEAD@{2026-12-29T22:44:14+03:00} 5d23d55 commit: Евик · 34 · Уточнить происхождение изменений в README
+HEAD@{2026-12-29T22:44:14+03:00} 78c39d2 merge style: Fast-forward
+HEAD@{2026-12-29T22:44:14+03:00} 1a6c625 checkout: moving from style to main
+HEAD@{2026-12-29T22:44:14+03:00} 78c39d2 rebase (finish): returning to refs/heads/style
+HEAD@{2026-12-29T22:44:14+03:00} 78c39d2 rebase (pick): Евик · 20 · Переименовать страницу и перенести стили в css
+HEAD@{2026-12-29T22:44:14+03:00} e5f3a28 rebase (continue): Евик · 18 · Подключить таблицу стилей
+HEAD@{2026-12-29T22:44:14+03:00} 767836d rebase (pick): Евик · 18 · Задать красный цвет заголовка
+HEAD@{2026-12-29T22:44:14+03:00} 1a6c625 rebase (start): checkout main
+HEAD@{2026-12-29T22:44:14+03:00} de5ee12 checkout: moving from style to style
+HEAD@{2026-12-29T22:44:14+03:00} de5ee12 reset: moving to HEAD~2
+HEAD@{2026-12-29T22:44:14+03:00} 5494ae2 checkout: moving from style to style
+HEAD@{2026-12-29T22:44:14+03:00} 5494ae2 commit (merge): Евик · 25 · Сохранить в общей версии title и подключение CSS
+HEAD@{2026-12-29T22:44:14+03:00} b5a1c3e reset: moving to HEAD
+HEAD@{2026-12-29T22:44:14+03:00} b5a1c3e checkout: moving from main to style
+HEAD@{2026-12-29T22:44:14+03:00} 1a6c625 commit: Евик · 24 · Добавить title и приглашение к изучению Git
+HEAD@{2026-12-29T22:44:14+03:00} 31c8891 checkout: moving from style to main
+HEAD@{2026-12-29T22:44:14+03:00} b5a1c3e merge main: Merge made by the 'ort' strategy.
+HEAD@{2026-12-29T22:44:14+03:00} de5ee12 checkout: moving from main to style
+HEAD@{2026-12-29T22:44:14+03:00} 31c8891 commit: Евик · 21 · Описать проект в README
+HEAD@{2026-12-29T22:44:14+03:00} 940f92e checkout: moving from style to main
+HEAD@{2026-12-29T22:44:14+03:00} de5ee12 commit: Евик · 20 · Переименовать страницу и перенести стили в css
+HEAD@{2026-12-29T22:44:13+03:00} 435acfa checkout: moving from main to style
+HEAD@{2026-12-29T22:44:13+03:00} 940f92e checkout: moving from style to main
+HEAD@{2026-12-29T22:44:13+03:00} 435acfa commit: Евик · 18 · Подключить таблицу стилей
+HEAD@{2026-12-29T22:44:13+03:00} c0e7403 commit: Евик · 18 · Задать красный цвет заголовка
+HEAD@{2026-12-29T22:44:13+03:00} 940f92e checkout: moving from main to style
+HEAD@{2026-12-29T22:44:13+03:00} 940f92e commit (amend): Евик · 17 · Указать автора и адрес GitHub
+HEAD@{2026-12-29T22:44:13+03:00} bfc1c50 commit: Евик · 17 · Указать автора страницы
+HEAD@{2026-12-29T22:44:13+03:00} c64a86d reset: moving to v1
+HEAD@{2026-12-29T22:44:13+03:00} 20139e7 revert: Revert "Евик · 14 · Добавить временную строку для отмены"
+HEAD@{2026-12-29T22:44:13+03:00} 793cf14 commit: Евик · 14 · Добавить временную строку для отмены
+HEAD@{2026-12-29T22:44:13+03:00} c64a86d checkout: moving from 480e46b8b1737ca119dd53ff3262f69c94f113d0 to main
+HEAD@{2026-12-29T22:44:13+03:00} 480e46b checkout: moving from c64a86d07628670db183e4df6e11b21f0a586d41 to v1-beta
+HEAD@{2026-12-29T22:44:13+03:00} c64a86d checkout: moving from 480e46b8b1737ca119dd53ff3262f69c94f113d0 to v1
+HEAD@{2026-12-29T22:44:13+03:00} 480e46b checkout: moving from main to v1^
+HEAD@{2026-12-29T22:44:13+03:00} c64a86d checkout: moving from af98e3e1a1dce300a9fe47210e2c1baf9ca5239f to main
+HEAD@{2026-12-29T22:44:13+03:00} af98e3e checkout: moving from main to af98e3e1a1dce300a9fe47210e2c1baf9ca5239f
+HEAD@{2026-12-29T22:44:13+03:00} c64a86d commit: Евик · 08 · Создать секцию head
+HEAD@{2026-12-29T22:44:13+03:00} 480e46b commit: Евик · 08 · Добавить разметку html и body
+HEAD@{2026-12-29T22:44:13+03:00} fe3b93e commit: Евик · 07 · Оформить приветствие заголовком h1
+HEAD@{2026-12-29T22:44:13+03:00} af98e3e commit (initial): Евик · 02 · Создать страницу приветствия
+[work] $ git log --all --graph --oneline --decorate
+* e7e6415 (HEAD -> main, shared/main) Евик · 42 · Исправить относительный путь к стилям после переноса
+* db297b1 (tag: evik-course, demo/lesson-41) Евик · 40 · Передать изменения README в общий репозиторий
+* 5d23d55 Евик · 34 · Уточнить происхождение изменений в README
+* 78c39d2 (style) Евик · 20 · Переименовать страницу и перенести стили в css
+* e5f3a28 Евик · 18 · Подключить таблицу стилей
+* 767836d Евик · 18 · Задать красный цвет заголовка
+| *   5494ae2 (demo/merge) Евик · 25 · Сохранить в общей версии title и подключение CSS
+| |\  
+| |/  
+|/|   
+* | 1a6c625 Евик · 24 · Добавить title и приглашение к изучению Git
+| *   b5a1c3e Евик · 23 · Перенести описание из main в style
+| |\  
+| |/  
+|/|   
+* | 31c8891 Евик · 21 · Описать проект в README
+| * de5ee12 Евик · 20 · Переименовать страницу и перенести стили в css
+| * 435acfa Евик · 18 · Подключить таблицу стилей
+| * c0e7403 Евик · 18 · Задать красный цвет заголовка
+|/  
+* 940f92e Евик · 17 · Указать автора и адрес GitHub
+| * bfc1c50 (demo/before-amend) Евик · 17 · Указать автора страницы
+|/  
+| * 20139e7 (demo/revert) Revert "Евик · 14 · Добавить временную строку для отмены"
+| * 793cf14 Евик · 14 · Добавить временную строку для отмены
+|/  
+* c64a86d (tag: v1) Евик · 08 · Создать секцию head
+* 480e46b (tag: v1-beta) Евик · 08 · Добавить разметку html и body
+* fe3b93e Евик · 07 · Оформить приветствие заголовком h1
+ \ 
+  * af98e3e Евик · 02 · Создать страницу приветствия
+* a35af93 (demo/staging) Евик · 06 · Сохранить независимую страницу C
+* 579a07f Евик · 06 · Сохранить A и B вместе
+[work] $ git tag --list
+evik-course
+v1
+v1-beta
+[work] $ git status --porcelain
+[work] $ git fsck --strict --no-progress
+dangling blob 46d19d8fca57a2300a39be6fa06518638195e395
+dangling tree 797019ddc8c49a53d556bb123a5cb6bc28533340
+dangling tree b2fc62791e2e20664c4899eab960fb3dddfe37f0
+[work] $ git bundle create <practice>/evidence/Evik.bundle --branches --tags
+[work] $ git bundle verify <practice>/evidence/Evik.bundle
+<practice>/evidence/Evik.bundle is okay
+The bundle contains these 10 refs:
+bfc1c5022a3c302e86b06cb5a3e37c31d2537141 refs/heads/demo/before-amend
+db297b146a2af175fbfe4108d9d950314f62b0a4 refs/heads/demo/lesson-41
+5494ae2c60e079471c73d8e8f735c3b64cc75d0f refs/heads/demo/merge
+20139e7a72a5ab4a3bb5ec92cb1b0d7b597ead43 refs/heads/demo/revert
+a35af93c8487da6eb47c1f44a7c23a8b040a8f9e refs/heads/demo/staging
+e7e6415c98ba8d2735fb2b06104ecd9f518a95b7 refs/heads/main
+78c39d23978fc2f70f64030dd6dda4682dd64392 refs/heads/style
+db297b146a2af175fbfe4108d9d950314f62b0a4 refs/tags/evik-course
+c64a86d07628670db183e4df6e11b21f0a586d41 refs/tags/v1
+480e46b8b1737ca119dd53ff3262f69c94f113d0 refs/tags/v1-beta
+The bundle records a complete history.
+The bundle uses this hash algorithm: sha1
+Завершено. Рабочие копии и общий репозиторий синхронизированы.
